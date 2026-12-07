@@ -45,7 +45,7 @@ tests:
           path: spec.template.spec.serviceAccountName
           value: claude
 
-  - it: mounts the claude-data PVC at /data and uses Recreate rollout strategy
+  - it: mounts the claude-data-imac PVC at /data and uses Recreate rollout strategy
     template: backend-deployment.yaml
     asserts:
       - contains:
@@ -58,7 +58,7 @@ tests:
           content:
             name: data
             persistentVolumeClaim:
-              claimName: claude-data
+              claimName: claude-data-imac
       - equal:
           path: spec.strategy.type
           value: Recreate
